@@ -1,8 +1,8 @@
 diff --git a/flutter/lib/desktop/pages/desktop_setting_page.dart b/flutter/lib/desktop/pages/desktop_setting_page.dart
-index 730d758..cc67d36 100644
+index 77d445f..7218c01 100644
 --- a/flutter/lib/desktop/pages/desktop_setting_page.dart
 +++ b/flutter/lib/desktop/pages/desktop_setting_page.dart
-@@ -2605,6 +2605,7 @@ class _AboutState extends State<_About> {
+@@ -2651,6 +2651,7 @@ class _AboutState extends State<_About> {
                SelectionArea(
                    child: Text('${translate('Version')}: $version')
                        .marginSymmetric(vertical: 4.0)),
@@ -10,7 +10,7 @@ index 730d758..cc67d36 100644
                SelectionArea(
                    child: Text('${translate('Build Date')}: $buildDate')
                        .marginSymmetric(vertical: 4.0)),
-@@ -3395,3 +3396,82 @@ void changeSocks5Proxy() async {
+@@ -3454,3 +3455,82 @@ void changeSocks5Proxy() async {
  }
  
  //#endregion
@@ -94,16 +94,16 @@ index 730d758..cc67d36 100644
 +  }
 +}
 diff --git a/flutter/lib/mobile/pages/settings_page.dart b/flutter/lib/mobile/pages/settings_page.dart
-index 3ea64b3..1fd700d 100644
+index 7fb7810..f03bef4 100644
 --- a/flutter/lib/mobile/pages/settings_page.dart
 +++ b/flutter/lib/mobile/pages/settings_page.dart
 @@ -1063,7 +1063,8 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
                  onPressed: (context) async {
                    await launchUrl(Uri.parse(url));
                  },
--                title: Text(translate("Version: ") + version),
-+                title: Text(translate("Version: ") +
-+                    '$version (Build ${bind.mainGetCommonSync(key: "brand-build")})'),
+-                title: Text('${translate('Version')}: $version'),
++                title: Text('${translate('Version')}: $version'
++                    ' (Build ${bind.mainGetCommonSync(key: "brand-build")})'),
                  value: Padding(
                    padding: EdgeInsets.symmetric(vertical: 8),
                    child: Text('rustdesk.com',
@@ -135,10 +135,10 @@ index e0f1279..1c4d2d2 100644
      let data = std::fs::read(path)?;
      Ok(hex::encode(Sha256::digest(&data)))
 diff --git a/src/flutter_ffi.rs b/src/flutter_ffi.rs
-index 692cd8c..f7131a1 100644
+index 62fbefb..288315d 100644
 --- a/src/flutter_ffi.rs
 +++ b/src/flutter_ffi.rs
-@@ -1160,7 +1160,7 @@ pub fn main_get_license() -> String {
+@@ -1162,7 +1162,7 @@ pub fn main_get_license() -> String {
  }
  
  pub fn main_get_version() -> String {
@@ -147,7 +147,7 @@ index 692cd8c..f7131a1 100644
  }
  
  pub fn main_get_fav() -> Vec<String> {
-@@ -2801,6 +2801,8 @@ pub fn main_get_common(key: String) -> String {
+@@ -2798,6 +2798,8 @@ pub fn main_get_common(key: String) -> String {
          };
          #[cfg(not(target_os = "linux"))]
          return String::new();
@@ -156,7 +156,7 @@ index 692cd8c..f7131a1 100644
      } else if key == "permanent-password-set" {
          return ui_interface::is_permanent_password_set().to_string();
      } else if key == "local-permanent-password-set" {
-@@ -2873,6 +2875,36 @@ fn verified_update_artifact_for_release_page_url(
+@@ -2870,6 +2872,36 @@ fn verified_update_artifact_for_release_page_url(
  }
  
  pub fn main_set_common(_key: String, _value: String) {
@@ -194,14 +194,13 @@ index 692cd8c..f7131a1 100644
      if _key == "install-printer" && crate::platform::is_win_10_or_greater() {
          std::thread::spawn(move || {
 diff --git a/src/lang/de.rs b/src/lang/de.rs
-index c416dcf..be5a945 100644
+index 1f1d5ee..95820a8 100644
 --- a/src/lang/de.rs
 +++ b/src/lang/de.rs
-@@ -826,5 +826,14 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
-         ("install-directory-not-empty-tip", "Der ausgewählte Ordner ist nicht leer. Bei der Installation können vorhandene Daten gelöscht werden. Erwägen Sie, einen anderen Ordner auszuwählen."),
-         ("Request approval", "Genehmigung anfordern"),
-         ("Forever", "Für immer"),
-+        ("To start a voice call, enable \"Audio capture\" on the \"Screen share\" page.", ""),
+@@ -834,5 +834,13 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
+         ("Enable Unicode input", "Unicode-Eingabe aktivieren"),
+         ("unicode-input-tip", "Unicode-Text erfassen, der von Werkzeugen wie KeePassXC Auto-Type gesendet wird. Erfordert Eingabequelle 1."),
+         ("Remote terminal access requires an active desktop session", "Der Fernzugriff auf das Terminal erfordert eine aktive Desktop-Sitzung"),
 +        ("brand-update-check", "Nach Updates suchen"),
 +        ("brand-update-checking", "Suche nach Updates …"),
 +        ("brand-update-none", "Sie verwenden die neueste Version."),
@@ -213,13 +212,13 @@ index c416dcf..be5a945 100644
      ].iter().cloned().collect();
  }
 diff --git a/src/lang/en.rs b/src/lang/en.rs
-index dd0d219..acd1991 100644
+index 306ee6a..d5e7bea 100644
 --- a/src/lang/en.rs
 +++ b/src/lang/en.rs
-@@ -292,5 +292,13 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
-         ("api_server_empty_tip", "With API Server empty, your custom server defaults to HTTP. Contact your administrator to enable HTTPS."),
-         ("android-logs-folder-tip", "Choose Android → media to store log files."),
-         ("install-directory-not-empty-tip", "The selected folder is not empty. Installation may delete existing data. Consider choosing a different folder."),
+@@ -296,5 +296,13 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
+         ("wayland-drm-tip", "For unattended access on Wayland, try DRM screen capture, or use X11 if it does not work."),
+         ("login-wayland-drm-tip", "To access the Wayland login screen, try DRM screen capture or switch it to X11."),
+         ("unicode-input-tip", "Capture Unicode text sent by tools such as KeePassXC Auto-Type. Requires input source 1."),
 +        ("brand-update-check", "Check for updates"),
 +        ("brand-update-checking", "Checking for updates …"),
 +        ("brand-update-none", "You are using the latest version."),

@@ -28,9 +28,9 @@ param(
 $ErrorActionPreference = "Stop"
 $Repo = Split-Path -Parent $PSScriptRoot
 
-# Versionen wie in build.yml / RustDesks flutter-build.yml (1.5.3)
-$RustDeskRef   = "1.5.3"
-$Version       = "1.5.3"
+# Versionen wie in build.yml / RustDesks flutter-build.yml (1.5.4)
+$RustDeskRef   = "1.5.4"
+$Version       = "1.5.4"
 $RustVersion   = "1.75"
 $FlutterVer    = "3.24.5"
 $LlvmVersion   = "15.0.6"
