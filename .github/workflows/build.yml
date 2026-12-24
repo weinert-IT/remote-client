@@ -164,6 +164,16 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      - name: unzip für flutter-action bereitstellen
+        # Seit Dezember 2026 fehlt unzip auf dem Windows-Runner; flutter-action
+        # v2.12.0 scheitert dann still (wie upstream flutter-build.yml).
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null; then
+            choco install unzip --yes --no-progress
+            echo "C:/ProgramData/chocolatey/bin" >> "$GITHUB_PATH"
+          fi
+
       - uses: subosito/flutter-action@v2.12.0
         with:
           channel: stable
