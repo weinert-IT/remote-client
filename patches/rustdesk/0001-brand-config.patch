@@ -6,7 +6,7 @@ index 0000000..0967ef4
 @@ -0,0 +1 @@
 +{}
 diff --git a/src/common.rs b/src/common.rs
-index 12916ab..19ce84f 100644
+index b017dd1..0fd4532 100644
 --- a/src/common.rs
 +++ b/src/common.rs
 @@ -2515,7 +2515,44 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
@@ -87,7 +87,7 @@ index b919b52..5fbf234 100644
              uni_links.as_str(),
              false,
 diff --git a/src/flutter.rs b/src/flutter.rs
-index 31e6582..586a069 100644
+index 2f4efad..e6eabc6 100644
 --- a/src/flutter.rs
 +++ b/src/flutter.rs
 @@ -226,7 +226,8 @@ pub unsafe extern "C" fn free_c_args(ptr: *mut *mut c_char, len: c_int) {
@@ -101,10 +101,10 @@ index 31e6582..586a069 100644
          std::ptr::copy_nonoverlapping(name.as_ptr(), buffer, name.len());
          return 0;
 diff --git a/src/flutter_ffi.rs b/src/flutter_ffi.rs
-index dd48213..62fbefb 100644
+index 6969ace..318b3c2 100644
 --- a/src/flutter_ffi.rs
 +++ b/src/flutter_ffi.rs
-@@ -1149,7 +1149,8 @@ pub fn main_get_app_name() -> String {
+@@ -1150,7 +1150,8 @@ pub fn main_get_app_name() -> String {
  }
  
  pub fn main_get_app_name_sync() -> SyncReturn<String> {

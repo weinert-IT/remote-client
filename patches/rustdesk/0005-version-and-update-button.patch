@@ -135,10 +135,10 @@ index e0f1279..1c4d2d2 100644
      let data = std::fs::read(path)?;
      Ok(hex::encode(Sha256::digest(&data)))
 diff --git a/src/flutter_ffi.rs b/src/flutter_ffi.rs
-index 62fbefb..288315d 100644
+index 318b3c2..a5ec7e6 100644
 --- a/src/flutter_ffi.rs
 +++ b/src/flutter_ffi.rs
-@@ -1162,7 +1162,7 @@ pub fn main_get_license() -> String {
+@@ -1163,7 +1163,7 @@ pub fn main_get_license() -> String {
  }
  
  pub fn main_get_version() -> String {
@@ -147,7 +147,7 @@ index 62fbefb..288315d 100644
  }
  
  pub fn main_get_fav() -> Vec<String> {
-@@ -2798,6 +2798,8 @@ pub fn main_get_common(key: String) -> String {
+@@ -2799,6 +2799,8 @@ pub fn main_get_common(key: String) -> String {
          };
          #[cfg(not(target_os = "linux"))]
          return String::new();
@@ -156,7 +156,7 @@ index 62fbefb..288315d 100644
      } else if key == "permanent-password-set" {
          return ui_interface::is_permanent_password_set().to_string();
      } else if key == "local-permanent-password-set" {
-@@ -2870,6 +2872,36 @@ fn verified_update_artifact_for_release_page_url(
+@@ -2871,6 +2873,36 @@ fn verified_update_artifact_for_release_page_url(
  }
  
  pub fn main_set_common(_key: String, _value: String) {
